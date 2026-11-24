@@ -14,6 +14,12 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 import java.util.List;
+/*
+NO contenu with filters ( cuz doFilter not in each? no)
+yes contenu without filters
+ */
+
+
 
 /**
  * Controller servlet for managing clients.

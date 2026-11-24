@@ -10,6 +10,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.logging.Logger;
 
+/*
+1. Filters are dong nothing tat why we get 200
+ */
+
 /**
  * Authentication Filter - Exercise 1
  * 
@@ -25,7 +29,7 @@ import java.util.logging.Logger;
  * @author Your Name
  * @version 1.0
  */
-@WebFilter(filterName = "AuthenticationFilter", urlPatterns = "/*")
+//@WebFilter(filterName = "AuthenticationFilter", urlPatterns = "/*")
 public class AuthenticationFilter implements Filter {
     
     private static final Logger LOGGER = Logger.getLogger(AuthenticationFilter.class.getName());

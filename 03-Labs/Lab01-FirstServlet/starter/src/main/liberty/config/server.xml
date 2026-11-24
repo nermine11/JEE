@@ -36,6 +36,7 @@
     <logging traceSpecification="*=info" 
              maxFileSize="20" 
              maxFiles="10" />
+    <mpMetrics authentication="false"/>
 
     <!-- Application Manager -->
     <applicationManager autoExpand="true"/>

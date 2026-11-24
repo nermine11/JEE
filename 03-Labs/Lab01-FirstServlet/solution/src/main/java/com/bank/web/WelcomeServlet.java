@@ -1,7 +1,7 @@
 /*
  * © Copyright Olivier Planson - 2025
  */
-package com.bank.web;
+package main.java.com.bank.web;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

@@ -42,7 +42,7 @@ public class LoggingFilter implements Filter {
         long startTime = 0; // TODO: Get current time in milliseconds
         
         // TODO: Log request details (call logRequest method)
-        
+
         // TODO: Wrap response to capture status code
         ResponseWrapper responseWrapper = new ResponseWrapper(httpResponse);
         
