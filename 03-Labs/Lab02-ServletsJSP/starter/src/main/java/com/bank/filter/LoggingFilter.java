@@ -21,7 +21,7 @@ import java.util.logging.Logger;
  * @author Your Name
  * @version 1.0
  */
-@WebFilter(filterName = "LoggingFilter", urlPatterns = "/*")
+//@WebFilter(filterName = "LoggingFilter", urlPatterns = "/*")
 public class LoggingFilter implements Filter {
     
     private static final Logger LOGGER = Logger.getLogger(LoggingFilter.class.getName());

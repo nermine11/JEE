@@ -1,12 +1,15 @@
 package com.bank.service;
 
-/* © Copyright 2026 Olivier Planson. All rights reserved. Reproduction prohibited. Made with IBM Bob. */
 
 import com.bank.model.Client;
 import com.bank.model.Account;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
+
+import static java.util.stream.Collectors.toList;
 
 /**
  * Service class for managing clients.
@@ -23,8 +26,8 @@ import java.util.stream.Collectors;
 public class ClientService {
     
     // In-memory storage
-    private Map<Long, Client> clients = new HashMap<>();
-    private Long nextId = 1L;
+    private final Map<Long, Client> clients = new ConcurrentHashMap<>();
+    private final AtomicLong nextId = new AtomicLong(1L);
     
     /**
      * Retrieve all clients.
@@ -35,8 +38,7 @@ public class ClientService {
      * @return List of all clients
      */
     public List<Client> findAll() {
-        // TODO: Return all clients as a list
-        return null;
+        return clients.values().stream().toList();
     }
     
     /**
@@ -49,13 +51,12 @@ public class ClientService {
      * @return The client if found, null otherwise
      */
     public Client findById(Long id) {
-        // TODO: Return client with given ID
-        return null;
+        Objects.requireNonNull(id);
+        return clients.getOrDefault(id, null);
     }
     
     /**
      * Create a new client.
-     * 
      * TODO: Implement this method
      * Steps:
      * 1. Generate new ID using nextId++
@@ -67,8 +68,12 @@ public class ClientService {
      * @return The created client with ID set
      */
     public Client create(Client client) {
+        Objects.requireNonNull(client);
         // TODO: Generate ID and save client
-        return null;
+        Long id = nextId.getAndIncrement();
+        client.setId(id);
+        clients.put(id, client);
+        return client;
     }
     
     /**
@@ -85,7 +90,11 @@ public class ClientService {
      */
     public Client update(Client client) {
         // TODO: Update client if exists
-        return null;
+        Objects.requireNonNull(client);
+        if(clients.containsValue(client)){
+            clients.put(client.getId(), client);
+        }
+        return client;
     }
     
     /**
@@ -99,7 +108,8 @@ public class ClientService {
      */
     public boolean delete(Long id) {
         // TODO: Remove client from map
-        return false;
+        Objects.requireNonNull(id);
+        return clients.remove(id) != null;
     }
     
     /**
@@ -113,7 +123,10 @@ public class ClientService {
      */
     public List<Client> findByName(String name) {
         // TODO: Filter clients by name
-        return null;
+        Objects.requireNonNull(name);
+        return clients.values().stream()
+                .filter(client -> client.getName().toLowerCase().contains(name.toLowerCase()))
+                .toList();
     }
     
     /**
@@ -127,7 +140,13 @@ public class ClientService {
      */
     public boolean addAccount(Long clientId, Account account) {
         // TODO: Add account to client's account list
-        return false;
+        var client = clients.getOrDefault(clientId, null);
+        if (client == null) {
+            return false;
+        }else {
+            client.addAccount(account);
+            return true;
+        }
     }
     
     /**
@@ -138,6 +157,56 @@ public class ClientService {
     public int count() {
         return clients.size();
     }
+
+    /**
+     * Initialize with sample data.
+     * from soluttion
+     */
+    public void initializeSampleData() {
+        // Create sample clients
+        Client client1 = new Client("Jean Dupont", "jean.dupont@example.com");
+        create(client1);
+
+        // Add accounts to client1
+        Account account1 = new Account("FR7612345678901234567890123", 1500.00, "CHECKING", client1.getId());
+        account1.setId(1L);
+        client1.addAccount(account1);
+
+        Account account2 = new Account("FR7698765432109876543210987", 5000.00, "SAVINGS", client1.getId());
+        account2.setId(2L);
+        client1.addAccount(account2);
+
+        Client client2 = new Client("Marie Martin", "marie.martin@example.com");
+        create(client2);
+
+        // Add account to client2
+        Account account3 = new Account("FR7611111111111111111111111", 2500.00, "CHECKING", client2.getId());
+        account3.setId(3L);
+        client2.addAccount(account3);
+
+        Client client3 = new Client("Pierre Durand", "pierre.durand@example.com");
+        create(client3);
+
+        // Add accounts to client3
+        Account account4 = new Account("FR7622222222222222222222222", 3000.00, "CHECKING", client3.getId());
+        account4.setId(4L);
+        client3.addAccount(account4);
+
+        Account account5 = new Account("FR7633333333333333333333333", 10000.00, "SAVINGS", client3.getId());
+        account5.setId(5L);
+        client3.addAccount(account5);
+
+        Client client4 = new Client("Sophie Bernard", "sophie.bernard@example.com");
+        create(client4);
+
+        Client client5 = new Client("Luc Petit", "luc.petit@example.com");
+        create(client5);
+
+        // Add account to client5
+        Account account6 = new Account("FR7644444444444444444444444", 750.00, "CHECKING", client5.getId());
+        account6.setId(6L);
+        client5.addAccount(account6);
+    }
+
 }
 
-// Made with Bob

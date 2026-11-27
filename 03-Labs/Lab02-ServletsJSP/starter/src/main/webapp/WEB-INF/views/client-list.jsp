@@ -42,7 +42,7 @@
             </thead>
             <tbody>
                 <!-- TODO: Loop through clients using c:forEach -->
-                <!-- Hint: <c:forEach var="client" items="${clients}"> -->
+                <c:forEach var="client" items="${clients}">
                 
                 <!-- TODO: For each client, create a table row with: -->
                 <!-- - client.id -->
