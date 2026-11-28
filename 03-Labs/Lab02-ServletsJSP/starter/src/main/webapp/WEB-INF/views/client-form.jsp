@@ -18,7 +18,26 @@
 
         <!-- TODO: Add error message display -->
         <!-- Hint: Check if param.error exists and display appropriate message -->
-        
+        <!-- Error Messages -->
+        <c:if test="${not empty param.message}">
+            <c:choose>
+                <c:when test="${param.message == 'name_required'}">
+                    <div class="alert alert-danger">
+                       Name required.
+                    </div>
+                </c:when>
+                <c:when test="${param.message == 'email_required'}">
+                    <div class="alert alert-danger">
+                        Email is required.
+                    </div>
+                </c:when>
+                <c:otherwise>
+                        <div class="alert alert-danger">
+                                Error!
+                        </div>
+                </c:otherwise>
+            </c:choose>
+        </c:if>
 
         <!-- Client Form -->
         <form method="post" action="${pageContext.request.contextPath}/client" class="form">
@@ -27,38 +46,49 @@
             <!-- If client is empty: action="create" -->
             <!-- If client exists: action="update" -->
             <!-- Hint: Use c:choose or conditional expression -->
-            
 
-            <!-- TODO: Add hidden field for id (only if editing) -->
-            <!-- Hint: Use c:if to check if client is not empty -->
-            
+            <!-- Hidden Fields -->
+            <input type="hidden" name="action" value="${empty client ? 'create' : 'update'}">
+            <c:if test="${not empty client}">
+                <input type="hidden" name="id" value="${client.id}">
+            </c:if>
 
             <!-- Name Field -->
             <div class="form-group">
-                <label for="name">Name: <span class="required">*</span></label>
-                <!-- TODO: Add input field for name -->
-                <!-- Set value to client.name if editing -->
-                <!-- Hint: <input type="text" id="name" name="name" value="<c:out value='${client.name}' />" required /> -->
-                
+                 <label for="name">Name: <span style="color: red;">*</span></label>
+                 <!-- input field for name -->
+                 <input type="text"
+                        id="name"
+                        name="name"
+                        value="<c:out value='${client.name}' />"
+                        required
+                        placeholder="Enter the client name">
+             </div>
             </div>
 
             <!-- Email Field -->
             <div class="form-group">
                 <label for="email">Email: <span class="required">*</span></label>
-                <!-- TODO: Add input field for email -->
-                <!-- Set value to client.email if editing -->
-                <!-- Add type="email" for HTML5 validation -->
-                
+                <input type="email"
+                       id="email"
+                       name="email"
+                       value="<c:out value='${client.email}' />"
+                       required
+                    <small>Valid email address</small>
             </div>
 
             <!-- Form Actions -->
             <div class="form-actions">
-                <!-- TODO: Add submit button -->
+                <!-- submit button -->
                 <!-- Text: "Create Client" if new, "Update Client" if editing -->
-                
-
-                <!-- TODO: Add cancel button/link -->
-                <!-- Link back to: ${pageContext.request.contextPath}/clients -->
+                    <button type="submit" class="btn btn-primary">
+                        ${empty client ? '➕ Create Client' : ' Update Client'}
+                    </button>
+                     <!-- Cancel button -->
+                    <a href="${pageContext.request.contextPath}/clients" class="btn btn-secondary">
+                         Cancel
+                    </a>
+                </div>
                 
             </div>
         </form>

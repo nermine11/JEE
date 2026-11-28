@@ -106,6 +106,8 @@ public class ClientController extends HttpServlet {
         String action = req.getParameter("action");
         String path = req.getServletPath();
         try {
+            // message="created" est dans l'objet requete, moyen de simple de passer une valuer du contexte d'une requte au contexte d'une autre requte
+            // on parle de memoire qui fonctionne dans le cycle de vie d'une requete
             if ("/clients".equals(path)) {
                 listClients(req, resp);
             } else if ("/client".equals(path)) {
@@ -190,6 +192,8 @@ public class ClientController extends HttpServlet {
 
         // TODO: Set attributes
         // what setting attributes does?
+        // attribut rajouté à la requete mais dans la requete ya message=created
+        // je l'ai passé en parametre
         req.setAttribute("clients", clients);
         req.setAttribute("appName", appName);
         req.setAttribute("deletionEnabled", deletionEnabled);
